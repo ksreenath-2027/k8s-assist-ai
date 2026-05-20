@@ -1,0 +1,48 @@
+ImagePullBackOff
+
+Created intentionally:
+
+image: nginx:fake-tag
+
+Detected:
+
+Image pull failure
+Invalid image tag
+Suggested remediation
+CrashLoopBackOff
+
+Created intentionally:
+
+command:
+- sh
+- -c
+- |
+  echo "starting app"
+  exit 1
+
+Workflow:
+
+detect CrashLoopBackOff
+collect logs
+collect events
+analyze evidence
+API
+
+Start server:
+
+python -m uvicorn server:app --reload
+
+Open:
+
+http://127.0.0.1:8000/docs
+
+POST:
+
+/investigate
+
+Body:
+
+{
+   "app_name":"broken-app"
+}
+
